@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodFlix AI - Intelligent Movie Recommendations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+
+<body>
+    <header class="glass-nav">
+        <div class="logo">
+            <i class="fa-solid fa-film"></i>
+            <span>MoodFlix <span>AI</span></span>
+        </div>
+        <div class="search-container">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search for a movie...">
+        </div>
+        <nav>
+            <button id="homeBtn" class="nav-btn active">Home</button>
+            <button id="watchlistBtn" class="nav-btn">Watchlist <span id="watchlistCount" class="badge">0</span></button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="homeSection" class="view-section active">
+            <div class="hero">
+                <div class="hero-content">
+                    <h1>How are you feeling today?</h1>
+                    <p>Let AI recommend the perfect cinematic experience based on your mood.</p>
+                </div>
+                <div class="mood-selector" id="moodSelector">
+                    <button class="mood-btn" data-mood="Happy" data-color="#FFD700"><i class="fa-solid fa-face-smile"></i> Happy</button>
+                    <button class="mood-btn" data-mood="Sad" data-color="#4A90E2"><i class="fa-solid fa-face-sad-tear"></i> Sad</button>
+                    <button class="mood-btn" data-mood="Romantic" data-color="#FF69B4"><i class="fa-solid fa-heart"></i> Romantic</button>
+                    <button class="mood-btn" data-mood="Horror" data-color="#8B0000"><i class="fa-solid fa-ghost"></i> Horror</button>
+                    <button class="mood-btn" data-mood="Chill" data-color="#00CED1"><i class="fa-solid fa-mug-hot"></i> Chill</button>
+                    <button class="mood-btn" data-mood="Nostalgic" data-color="#DDA0DD"><i class="fa-solid fa-camera-retro"></i> Nostalgic</button>
+                    <button class="mood-btn" data-mood="Motivated" data-color="#FF8C00"><i class="fa-solid fa-bolt"></i> Motivated</button>
+                    <button class="mood-btn" data-mood="Excited" data-color="#FF4500"><i class="fa-solid fa-fire"></i> Excited</button>
+                </div>
+            </div>
+
+            <div class="section-header hidden" id="recommendationHeader">
+                <h2>AI Recommendations for: <span id="currentMoodDisplay" class="highlight"></span></h2>
+                <div class="filters">
+                    <select id="sortSelect" class="glass-select">
+                        <option value="year">Sort by Year</option>
+                        <option value="title">Sort by Title</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="loadingIndicator" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Analyzing moods and fetching recommendations...</p>
+            </div>
+
+            <div class="movies-grid" id="moviesGrid">
+                <!-- Movie cards will be rendered here -->
+            </div>
+
+            <div class="section-header" id="recentHeader" style="margin-top: 40px;">
+                <h2>Recently Viewed</h2>
+            </div>
+            <div class="movies-grid flex-row" id="recentlyViewedGrid">
+                <!-- Recently viewed cards -->
+            </div>
+        </section>
+
+        <!-- Watchlist Section -->
+        <section id="watchlistSection" class="view-section hidden">
+            <div class="section-header">
+                <h2>Your Watchlist</h2>
+            </div>
+            <div class="movies-grid" id="watchlistGrid">
+                <!-- Watchlist cards -->
+            </div>
+            <div id="emptyWatchlist" class="empty-state hidden">
+                <i class="fa-regular fa-bookmark"></i>
+                <h3>Your watchlist is empty</h3>
+                <p>Add some movies you'd like to watch later!</p>
+            </div>
+        </section>
+
+        <!-- Search Results Section -->
+        <section id="searchSection" class="view-section hidden">
+            <div class="section-header">
+                <h2>Search Results for: <span id="searchQueryDisplay" class="highlight"></span></h2>
+            </div>
+            <div class="movies-grid" id="searchResultsGrid">
+                <!-- Search result cards -->
+            </div>
+            <div id="emptySearch" class="empty-state hidden">
+                <i class="fa-solid fa-search"></i>
+                <h3>No movies found</h3>
+                <p>Try different keywords.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Movie Detail Modal -->
+    <div id="movieModal" class="modal-overlay hidden">
+        <div class="modal-content glass-panel">
+            <button class="close-modal" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
